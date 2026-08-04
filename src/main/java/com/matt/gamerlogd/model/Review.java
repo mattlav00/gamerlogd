@@ -26,8 +26,8 @@ public class Review {
     private Game game;
 
     // Voto da 0.0 a 5.0 (es. 4.5)
-    @Column(columnDefinition = "Decimal(2,1)")
-    private Double rating;
+    @Column(nullable = false)
+    private Integer rating;
 
     @Column(name = "review_text", columnDefinition = "TEXT")
     private String reviewText;
@@ -53,7 +53,7 @@ public class Review {
 
     public Review() {}
 
-    public Review(User user, Game game, Double rating, String reviewText, PlayStatus playStatus, String achievedEnding, LocalDate loggedDate) {
+    public Review(User user, Game game, Integer rating, String reviewText, PlayStatus playStatus, String achievedEnding, LocalDate loggedDate) {
         this.user = user;
         this.game = game;
         this.rating = rating;
@@ -73,8 +73,8 @@ public class Review {
     public Game getGame() { return game; }
     public void setGame(Game game) { this.game = game; }
 
-    public Double getRating() { return rating; }
-    public void setRating(Double rating) { this.rating = rating; }
+    public Integer getRating() { return rating; }
+    public void setRating(Integer rating) { this.rating = rating; }
 
     public String getReviewText() { return reviewText; }
     public void setReviewText(String reviewText) { this.reviewText = reviewText; }

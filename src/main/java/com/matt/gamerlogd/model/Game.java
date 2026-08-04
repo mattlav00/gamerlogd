@@ -1,5 +1,7 @@
 package com.matt.gamerlogd.model;
 
+import com.matt.gamerlogd.enums.Genre;
+import com.matt.gamerlogd.enums.Platform;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -21,13 +23,22 @@ public class Game {
     private LocalDate releaseDate;
 
     @Column(length = 50)
-    private String genre;
+    private Genre genre;
 
     @Column(name = "cover_image_url")
     private String coverImageUrl;
 
     @Column(name = "is_multiplayer")
     private Boolean isMultiplayer = false;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private Platform platform; // Assicurati di importare com.matt.gamerlogd.enums.Platform
+
+    @Column(name = "release_year")
+    private Integer releaseYear;
 
     // Costruttore vuoto (richiesto da JPA)
     public Game() {}
@@ -55,12 +66,21 @@ public class Game {
     public LocalDate getReleaseDate() { return releaseDate; }
     public void setReleaseDate(LocalDate releaseDate) { this.releaseDate = releaseDate; }
 
-    public String getGenre() { return genre; }
-    public void setGenre(String genre) { this.genre = genre; }
+    public Genre getGenre() { return genre; }
+    public void setGenre(Genre genre) { this.genre = genre; }
 
     public String getCoverImageUrl() { return coverImageUrl; }
     public void setCoverImageUrl(String coverImageUrl) { this.coverImageUrl = coverImageUrl; }
 
     public Boolean getIsMultiplayer() { return isMultiplayer; }
     public void setIsMultiplayer(Boolean isMultiplayer) { this.isMultiplayer = isMultiplayer; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public Platform getPlatform() { return platform; }
+    public void setPlatform(Platform platform) { this.platform = platform; }
+
+    public Integer getReleaseYear() { return releaseYear; }
+    public void setReleaseYear(Integer releaseYear) { this.releaseYear = releaseYear; }
 }

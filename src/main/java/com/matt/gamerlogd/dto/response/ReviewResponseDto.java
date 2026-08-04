@@ -1,13 +1,16 @@
 package com.matt.gamerlogd.dto.response;
 
-import java.time.LocalDateTime;
+import com.matt.gamerlogd.enums.PlayStatus;
+import java.time.LocalDate;
 
 public record ReviewResponseDto(
         Long id,
-        String authorUsername, // Ci basta sapere chi l'ha scritta, non ci serve tutto l'oggetto User
+        String authorUsername,
         Long gameId,
         String gameTitle,
         Integer rating,
-        String text,
-        LocalDateTime createdAt
+        String reviewText,
+        PlayStatus playStatus,
+        String achievedEnding,
+        LocalDate loggedDate
 ) {}
