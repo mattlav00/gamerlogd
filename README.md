@@ -1,7 +1,6 @@
 # GamerLogd - Backend API
 
 Backend RESTful API for **GamerLogd**, a video game logging and review platform inspired by Letterboxd.
-This service handles user libraries, game catalogs, and reviews through a robust layered architecture.
 
 ## 🛠️ Tech Stack
 
@@ -39,7 +38,7 @@ The application is built following a strict **N-Tier Layered Architecture** to e
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/mattiav00/gamerlogd-backend.git](https://github.com/mattiav00/gamerlogd-backend.git)
+    git clone [https://github.com/mattlav00/gamerlogd-backend.git](https://github.com/mattiav00/gamerlogd-backend.git)
     cd gamerlogd-backend
     ```
 
